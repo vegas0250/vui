@@ -115,7 +115,7 @@ test('ui modes change structure', async ({ page }) => {
   const web = await geometry(page);
   await open(page, 'dashboard', 'desktop', 'light', 1280);
   const desktop = await geometry(page);
-  expect(web.radius).toBe('8px');
+  expect(web.radius).toBe('12px');
   expect(desktop.radius).toBe('8px');
   expect(web.bar).toBe('44px');
   expect(desktop.bar).toBe('40px');

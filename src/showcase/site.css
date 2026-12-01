@@ -711,6 +711,65 @@
   transition: border-color var(--vui-duration, 120ms) var(--vui-easing, ease);
 }
 
+.docs-card[hidden] {
+  display: none;
+}
+
+/* Catalog page: search + category filter above the cards. */
+.docs-catalog-tools {
+  display: grid;
+  gap: var(--docs-space-3);
+  margin-top: var(--docs-space-5);
+}
+
+.docs-catalog-tools vui-input {
+  max-width: 28rem;
+}
+
+.docs-catalog-groups {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--docs-space-2);
+}
+
+.docs-catalog-count {
+  margin-inline-start: 0.25em;
+  color: var(--vui-color-text-muted);
+  font-variant-numeric: tabular-nums;
+}
+
+.docs-catalog-status {
+  min-height: 1.5em;
+  margin: var(--docs-space-3) 0 0;
+  color: var(--vui-color-text-muted);
+}
+
+.docs-catalog-status:empty {
+  display: none;
+}
+
+/* auto-fill keeps card width stable when the filter leaves one or two results. */
+.docs-catalog-cards {
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 15rem), 1fr));
+  margin-top: var(--docs-space-4);
+}
+
+/* Phones: one horizontally scrollable row of categories instead of four wrapped rows. */
+@media (max-width: 40rem) {
+  .docs-catalog-groups {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    margin-inline: calc(var(--docs-space-4) * -1);
+    padding-inline: var(--docs-space-4);
+    padding-block-end: var(--docs-space-1, 4px);
+    scrollbar-width: none;
+  }
+
+  .docs-catalog-groups vui-button {
+    flex: none;
+  }
+}
+
 .docs-card p,
 .docs-card code {
   color: var(--vui-color-text-muted);

@@ -281,7 +281,7 @@
   margin-block: var(--vui-space-xl);
 }
 .docs-tools a {
-  color: var(--vui-color-primary);
+  color: var(--vui-color-interactive-text);
 }
 .docs-example-copy {
   margin: var(--vui-space-xs);

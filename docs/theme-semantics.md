@@ -31,11 +31,16 @@ No upstream palette is copied; values are original and only the design principle
 | raised / popover / modal | `#ffffff` / `#ffffff` / `#ffffff` | `#1c202b` / `#1c202b` / `#181b25` |
 | hover / selection | `#eef0f4` / `#e3e6fb` | `#232835` / `#2b3158` |
 | text / muted | `#171a21` / `#596070` | `#e7e9f0` / `#9ca3b4` |
-| primary / accent | `#4f56d9` / `#0e7f86` | `#8d95ff` / `#5ccfc2` |
+| primary / accent | `#4f56d9` / `#0e7f86` | `#5d64f0` / `#5ccfc2` |
+| field outline (`controlBorder`) | `#8a90a0` | `#646c80` |
 | success / warning / danger / info | `#17804d` / `#9a5b00` / `#cf2f45` / `#1767c2` | `#62d394` / `#f0c36d` / `#ff7d8c` / `#70b6ff` |
 
 Final values may be nudged by the engine so that text reaches WCAG AA 4.5:1 and boundaries 3:1 on every surface
 they can appear on (canvas, surface, card, popover, modal, field, selection, hover and all soft tone fills).
+
+Both themes use a saturated indigo fill with white text, so solid buttons, switches and the logo read as one brand
+across schemes; links and soft-tone text are lifted separately to 4.5:1. The resting field outline sits just past 3:1
+(a boundary, not text) and steps up to `borderHover` on hover.
 
 ## Compatibility
 

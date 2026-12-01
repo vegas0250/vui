@@ -84,13 +84,13 @@ test('color input updates real components, validates, undoes, redoes and resets'
     'dark',
   );
   await page.locator('[data-ts-action=undo]').click();
-  await expect(primary).toHaveValue('#8d95ff');
+  await expect(primary).toHaveValue('#5d64f0');
   await page.locator('[data-ts-action=redo]').click();
   await expect(primary).toHaveValue('#123456');
   await primary.fill('url(https://evil.example)');
   await expect(primary).toHaveAttribute('aria-invalid', 'true');
   await page.locator('[data-reset=primary]').click();
-  await expect(primary).toHaveValue('#8d95ff');
+  await expect(primary).toHaveValue('#5d64f0');
   await page.locator(token('foreground')).fill('#1a1b26');
   await page.locator(token('foreground')).blur();
   await expect(page.locator('#ts-contrast')).toContainText('Low contrast');
@@ -319,7 +319,7 @@ test('shape families style real tabs, boxes and selectors independently', async 
   await expect(root.locator('vui-panel section').first()).toHaveCSS('border-top-width', '2px');
   await expect(root.locator('vui-button button').first()).toHaveCSS('border-radius', '12px');
   await expect(root.locator('vui-badge [part=badge]').first()).toHaveCSS('border-radius', '2px');
-  await expect(page.locator('#ts-original-preview vui-panel section').first()).toHaveCSS('border-radius', '8px');
+  await expect(page.locator('#ts-original-preview vui-panel section').first()).toHaveCSS('border-radius', '12px');
   await expect(root.locator('vui-tab[selected]')).toHaveCSS('box-shadow', 'none');
   expect(await root.locator('vui-tabs').evaluate(el => getComputedStyle(el.shadowRoot!.querySelector('.tabs')!).boxShadow)).toBe('none');
   await root.locator('vui-tab[selected]').focus();

@@ -1,3 +1,17 @@
+# Unreleased
+
+Theme polish and docs site performance.
+
+- VUI Dark: primary is a saturated indigo `#5d64f0` with white text (was pastel `#8d95ff` with dark ink), matching VUI Light and the logo.
+- Both themes: resting field outline (`controlBorder`) is a hand-picked gray just past 3:1 (`#8a90a0` / `#646c80`)
+  instead of the muted text color; hover still uses `borderHover`.
+- Web UI mode: radii 5 / 8 / 12 (selector / field / box, was 4 / 6 / 8), panel padding `space-xl`. Desktop mode unchanged.
+- `vui-slider`: own track and thumb (filled track, themed thumb) instead of native `accent-color`, which turned the
+  track white on dark themes.
+- Engine: a partial theme document that recolors `primary` / `accent` without its on-color gets a readable on-color.
+- Docs: catalog page has search and category filter; Theme Studio and the tokens page are separate chunks;
+  tokens playground no longer overlaps its controls below 60rem.
+- Deploy: `deploy/nginx.conf` compresses JS/CSS/SVG/JSON and serves `/assets/` as immutable.
 # 2.0.0
 
 Own themes and brand. **Breaking:** the built-in theme set is reduced to two.

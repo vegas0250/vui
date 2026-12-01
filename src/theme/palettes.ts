@@ -44,7 +44,7 @@ export const palettes: Readonly<Record<string, Readonly<Palette>>> = Object.free
     elevated: '#1c202b',
     foreground: '#e7e9f0',
     muted: '#9ca3b4',
-    primary: '#8d95ff',
+    primary: '#5d64f0',
     secondary: '#232835',
     secondaryForeground: '#e7e9f0',
     accent: '#5ccfc2',

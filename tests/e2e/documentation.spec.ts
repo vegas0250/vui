@@ -121,3 +121,21 @@ test('standalone documentation persists preferences and fits a narrow viewport',
   await page.setViewportSize({ width: 390, height: 844 });
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
 });
+
+test('catalog page filters cards by query and category, also on a phone', async ({ page }) => {
+  await page.setViewportSize({ width: 375, height: 812 });
+  await page.goto('/?lang=en#/components');
+  const visible = page.locator('.docs-catalog-cards > a:not([hidden])');
+  await expect(visible).toHaveCount(63);
+  await page.locator('#catalog-filter').getByRole('searchbox').fill('slider');
+  await expect(visible).toHaveCount(1);
+  await expect(page.locator('.docs-catalog-status')).toHaveText('Showing 1 of 63');
+  await page.locator('#catalog-filter').getByRole('searchbox').fill('');
+  await page.locator('[data-catalog-group="forms"]').click();
+  await expect(visible).toHaveCount(10);
+  await expect(page.locator('[data-catalog-group="forms"]')).toHaveAttribute('aria-pressed', 'true');
+  await page.locator('#catalog-filter').getByRole('searchbox').fill('zzzz');
+  await expect(visible).toHaveCount(0);
+  await expect(page.locator('.docs-catalog-status')).toContainText('Nothing found');
+  expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
+});

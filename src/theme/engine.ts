@@ -164,6 +164,10 @@ export function resolveTheme(document: ThemeDocument): ThemeTokens {
       if (tone !== 'primary' && tone !== 'accent' && !valid.tokens[toneSolidTokens[tone]]) tokens[toneSolidTokens[tone]] = contrast('#ffffff', color) > contrast('#000000', color) ? '#ffffff' : '#000000';
     }
   }
+  // A partial document that recolors a brand fill without its on-color must not inherit the preset's ink.
+  for (const [fill, on] of [['primary', 'primaryForeground'], ['accent', 'accentForeground']] as const)
+    if (valid.tokens[fill] && !valid.tokens[on] && contrast(tokens[on], tokens[fill]) < 4.5)
+      tokens[on] = contrast('#ffffff', tokens[fill]) > contrast('#000000', tokens[fill]) ? '#ffffff' : '#000000';
   if (valid.tokens.surface && !valid.tokens.field) tokens.field = tokens.surface;
   if (valid.tokens.secondary && !valid.tokens.surfaceHover) tokens.surfaceHover = tokens.secondary;
   if (valid.tokens.border && !valid.tokens.controlBorder) tokens.controlBorder = tokens.border;

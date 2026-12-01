@@ -36,13 +36,13 @@
   --vui-heading-1: clamp(24px, 1.25rem + 1vw, 28px);
   --vui-heading-2: clamp(18px, 1rem + 0.5vw, 20px);
   --vui-heading-3: 16px;
-  /* Web shape: soft, shadcn-style radii (field 6, container 8) */
-  --vui-radius: 6px;
-  --vui-radius-sm: 4px;
-  --vui-radius-lg: 8px;
-  --vui-radius-box: 8px;
-  --vui-radius-field: 6px;
-  --vui-radius-selector: 4px;
+  /* Web shape: soft radii (field 8, container 12) */
+  --vui-radius: 8px;
+  --vui-radius-sm: 5px;
+  --vui-radius-lg: 12px;
+  --vui-radius-box: 12px;
+  --vui-radius-field: 8px;
+  --vui-radius-selector: 5px;
   /* Icon geometry (24px grid source art, lucide-compatible strokes) */
   --vui-icon-size-sm: 14px;
   --vui-icon-size: 16px;
@@ -67,7 +67,7 @@
   --vui-toolbar-height: 44px;
   --vui-statusbar-height: 32px;
   --vui-row-height: 40px;
-  --vui-panel-padding: var(--vui-space-lg);
+  --vui-panel-padding: var(--vui-space-xl);
   --vui-field-gap: 6px;
   --vui-dialog-padding: 24px;
   --vui-popover-padding: var(--vui-space-md);

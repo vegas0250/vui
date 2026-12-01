@@ -430,7 +430,7 @@ main {
 }
 
 .lab-nav a {
-  color: var(--vui-color-primary);
+  color: var(--vui-color-interactive-text);
 }
 
 .snapshot {

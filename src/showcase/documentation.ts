@@ -10,7 +10,6 @@ import {
 import { docsLocale, escapeHTML, tr } from './theme-i18n';
 import { mountDocumentationSite } from './site';
 import { documentationStorage } from './preferences';
-import { mountThemeStudio } from './theme-studio';
 export function mountDocumentation(): void {
   document.documentElement.lang = docsLocale;
   document.querySelector('meta[name="description"]')?.setAttribute('content', docsLocale === 'ru'
@@ -123,7 +122,18 @@ export function mountDocumentation(): void {
   const intro = document.querySelector('main > .intro');
   if (intro) intro.after(studio);
   else document.querySelector('main')?.prepend(studio);
-  mountThemeStudio(studio);
+  /* The editor is a separate chunk: it is fetched when its route opens, otherwise once the page is idle. */
+  studio.id = 'theme-studio';
+  studio.className = 'category theme-studio';
+  let studioLoad: Promise<void> | undefined;
+  const loadStudio = () => (studioLoad ??= import('./theme-studio').then(({ mountThemeStudio }) => mountThemeStudio(studio)));
+  const studioRoute = () => location.hash.startsWith('#/themes') || location.hash === '#theme-studio';
+  if (studioRoute() || new URLSearchParams(location.search).get('legacy') === '1') void loadStudio();
+  else {
+    window.addEventListener('hashchange', () => { if (studioRoute()) void loadStudio(); });
+    if ('requestIdleCallback' in window) requestIdleCallback(() => void loadStudio(), { timeout: 4000 });
+    else setTimeout(() => void loadStudio(), 1500);
+  }
   const internalNav = document.querySelector('.lab-nav');
   for (const [id, text] of [
     ['theme-studio', 'Theme Studio'],

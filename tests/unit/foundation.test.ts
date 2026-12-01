@@ -28,7 +28,7 @@ describe('token contract', () => {
       expect(css).not.toContain('--vui-focus-shadow:');
       expect(css).not.toMatch(/url\(|expression\(/);
     }
-    expect(uiCss.match(/--vui-panel-padding: var\(--vui-space-lg\)/g)).toHaveLength(2);
+    expect(uiCss.match(/--vui-panel-padding: var\(--vui-space-(lg|xl)\)/g)).toHaveLength(2);
     expect(uiCss.match(/--vui-layout-nav:/g)).toHaveLength(2);
     expect(uiCss).toContain('--vui-opacity-disabled:');
     expect(uiCss).not.toContain('high-contrast');

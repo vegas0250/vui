@@ -27,7 +27,11 @@
 .tk-type { display: block; line-height: 1.2; white-space: nowrap; }
 
 .tk-playground { display: grid; grid-template-columns: minmax(15rem, 19rem) 1fr; gap: var(--vui-space-lg); align-items: start; }
-@media (max-width: 60rem) { .tk-playground { grid-template-columns: 1fr; } }
+/* One column: the controls scroll with the page; a sticky full-height panel would sit under the preview. */
+@media (max-width: 60rem) {
+  .tk-playground { grid-template-columns: 1fr; }
+  .tk-playground .tk-controls { position: static; max-block-size: 26rem; }
+}
 .tk-controls { position: sticky; inset-block-start: calc(var(--vui-header-height) + var(--vui-space-md)); max-block-size: calc(100vh - var(--vui-header-height) - var(--vui-space-2xl)); overflow: auto; padding: var(--vui-space-md); border: var(--vui-border-width) solid var(--vui-color-border); border-radius: var(--vui-radius-box); background: var(--vui-color-surface); }
 .tk-controls h3 { font-size: var(--vui-font-size); margin: var(--vui-space-md) 0 var(--vui-space-sm); }
 .tk-ctl { display: grid; gap: 2px; margin-block-end: var(--vui-space-sm); font-size: var(--vui-font-size-sm); }

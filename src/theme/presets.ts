@@ -149,7 +149,8 @@ export const builtInThemes: readonly ThemePreset[] = Object.freeze(
       // Opaque ink: elevation strength comes from --vui-shadow-strength-* in the theme stylesheet.
       shadow: dark ? '#000000' : '#151a2e',
     };
-    const resolved = { ...base, ...roles, neutral: base.foreground };
+    const { controlBorder: _controlBorder, ...surfaceRoles } = roles ?? {};
+    const resolved = { ...base, ...surfaceRoles, neutral: base.foreground };
     const toneTokens = Object.fromEntries(tones.flatMap((tone) => {
       const color = tone === 'danger' ? resolved.error : resolved[tone];
       const soft = referenceSoft[id]?.[tone] ?? mix(resolved.surface, color, 0.08);
@@ -162,7 +163,8 @@ export const builtInThemes: readonly ThemePreset[] = Object.freeze(
     }));
     const tokens = { ...resolved, blockBorder: mix(resolved.card, resolved.foreground, 0.18), field: roles?.field ?? resolved.surface,
       surfaceHover: roles?.surfaceHover ?? resolved.secondary,
-      controlBorder: readable(resolved.borderHover, roles?.field ?? resolved.surface, 3),
+      // Resting field outline: just past 3:1 so it reads as a boundary, not as text; hover steps up to borderHover.
+      controlBorder: readable(roles?.controlBorder ?? resolved.borderHover, roles?.field ?? resolved.surface, 3),
       ...toneTokens } as ThemeTokens;
     // Text must also work on selected rows, menus and the new soft surfaces.
     const actualSurfaces = [tokens.background, tokens.surface, tokens.surfaceElevated,

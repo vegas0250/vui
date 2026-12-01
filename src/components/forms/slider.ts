@@ -79,11 +79,62 @@ export class VSlider extends VuiElement {
         container-type: inline-size;
         container-name: vui-field;
       }
+      /* Own track and thumb: native accent-color flips the track to white on dark themes. */
       input[type="range"] {
+        -webkit-appearance: none;
+        appearance: none;
         width: 100%;
         min-width: 0;
-        accent-color: var(--vui-color-primary);
+        margin: 0;
+        block-size: var(--vui-size-control-sm, 24px);
+        background: transparent;
+        cursor: pointer;
+        --_track: color-mix(in srgb, var(--vui-color-text) 16%, transparent);
+        --_fill: calc(8px + (100% - 16px) * var(--_ratio, 0));
       }
+      input[type="range"]:disabled { cursor: not-allowed; opacity: var(--vui-opacity-disabled, 0.5); }
+      input[type="range"]::-webkit-slider-runnable-track {
+        block-size: 6px;
+        border-radius: var(--vui-radius-full, 999px);
+        background: linear-gradient(to right, var(--vui-color-primary) var(--_fill), var(--_track) var(--_fill));
+      }
+      input[type="range"]:dir(rtl)::-webkit-slider-runnable-track {
+        background: linear-gradient(to left, var(--vui-color-primary) var(--_fill), var(--_track) var(--_fill));
+      }
+      input[type="range"]::-webkit-slider-thumb {
+        -webkit-appearance: none;
+        box-sizing: border-box;
+        inline-size: 16px;
+        block-size: 16px;
+        margin-block-start: -5px;
+        border-radius: 50%;
+        background: var(--vui-color-on-primary);
+        border: 2px solid var(--vui-color-primary);
+        box-shadow: var(--vui-shadow-sm);
+        transition: transform var(--vui-duration, 100ms) var(--vui-easing, ease);
+      }
+      input[type="range"]:not(:disabled):hover::-webkit-slider-thumb,
+      input[type="range"]:not(:disabled):active::-webkit-slider-thumb { transform: scale(1.12); }
+      input[type="range"]::-moz-range-track {
+        block-size: 6px;
+        border-radius: var(--vui-radius-full, 999px);
+        background: var(--_track);
+      }
+      input[type="range"]::-moz-range-progress {
+        block-size: 6px;
+        border-radius: var(--vui-radius-full, 999px);
+        background: var(--vui-color-primary);
+      }
+      input[type="range"]::-moz-range-thumb {
+        box-sizing: border-box;
+        inline-size: 16px;
+        block-size: 16px;
+        border-radius: 50%;
+        background: var(--vui-color-on-primary);
+        border: 2px solid var(--vui-color-primary);
+        box-shadow: var(--vui-shadow-sm);
+      }
+      @media (prefers-reduced-motion: reduce) { input[type="range"]::-webkit-slider-thumb { transition: none; } }
       input[hidden] { display: none; }
       .label:empty, .hint:empty { display: none; }
       :host([invalid]) input { outline: var(--vui-border-width) solid var(--vui-color-danger); }
@@ -108,6 +159,7 @@ export class VSlider extends VuiElement {
         this.setAttribute('value-end', String(high));
       }
       this.setAttribute('value', start.value);
+      this.paint();
       this.writeForm();
       if (commit) emitChange(this);
       else emitInput(this);
@@ -149,7 +201,17 @@ export class VSlider extends VuiElement {
     if (!hint.id) hint.id = `${start.id}-hint`;
     if (hint.textContent) start.setAttribute('aria-describedby', hint.id);
     else start.removeAttribute('aria-describedby');
+    this.paint();
     this.writeForm();
+  }
+
+  /** Filled part of each track, as a 0..1 ratio read by the track gradient. */
+  private paint(): void {
+    for (const input of this.shadow.querySelectorAll<HTMLInputElement>('input')) {
+      const min = Number(input.min) || 0;
+      const span = (Number(input.max) || 100) - min;
+      input.style.setProperty('--_ratio', String(span > 0 ? (Number(input.value) - min) / span : 0));
+    }
   }
 
   private writeForm(): void {

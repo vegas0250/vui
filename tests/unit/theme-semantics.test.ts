@@ -9,7 +9,7 @@ import '../../src/components/feedback/alert';
 describe('semantic theme roles', () => {
   it('ships the VUI light/dark pair as the defaults', () => {
     expect(defaultThemes).toEqual({ dark: 'dark', light: 'light' });
-    expect(resolveTheme(themeDocument('dark'))).toMatchObject({ background: '#0e1016', surface: '#151821', field: '#10131a', primary: '#8d95ff' });
+    expect(resolveTheme(themeDocument('dark'))).toMatchObject({ background: '#0e1016', surface: '#151821', field: '#10131a', primary: '#5d64f0' });
     expect(resolveTheme(themeDocument('light'))).toMatchObject({ background: '#f5f6f8', surface: '#ffffff', field: '#ffffff', primary: '#4f56d9' });
   });
   it('checks text, soft tone text, solid text, control boundaries and focus separately', () => {

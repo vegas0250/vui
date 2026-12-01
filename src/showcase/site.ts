@@ -26,7 +26,6 @@ import { setUIMode } from '../theme';
 import type { VuiUIMode } from '../theme';
 import { docsLocale, escapeHTML } from './theme-i18n';
 import { documentationStorage } from './preferences';
-import { tokensPageHTML, wireTokensPage } from './tokens-page';
 import './site.css';
 import './examples.css';
 
@@ -493,6 +492,47 @@ export function mountDocumentationSite(): void {
     }
   };
 
+  let tokensPage: typeof import('./tokens-page') | undefined;
+
+  /* Catalog page filter. Kept across re-renders (theme / UI mode switches repaint the page). */
+  const catalogFilter = { query: '', group: '' };
+  const wireCatalogFilter = () => {
+    const input = page.querySelector<HTMLElement & { value: string }>('#catalog-filter');
+    const status = page.querySelector<HTMLElement>('.docs-catalog-status');
+    const cards = [...page.querySelectorAll<HTMLElement>('.docs-catalog-cards > .docs-card')];
+    const buttons = [...page.querySelectorAll<HTMLElement>('[data-catalog-group]')];
+    const apply = () => {
+      const query = catalogFilter.query.trim().toLowerCase();
+      let shown = 0;
+      for (const card of cards) {
+        const match = (!catalogFilter.group || card.dataset.group === catalogFilter.group) && (!query || card.dataset.search!.includes(query));
+        card.hidden = !match;
+        if (match) shown++;
+      }
+      for (const button of buttons) {
+        const active = button.dataset.catalogGroup === catalogFilter.group;
+        button.setAttribute('variant', active ? 'secondary' : 'ghost');
+        button.setAttribute('aria-pressed', String(active));
+      }
+      if (status) {
+        status.textContent = shown === cards.length ? '' : shown
+          ? `${text('Показано', 'Showing')} ${shown} ${text('из', 'of')} ${cards.length}`
+          : text('Ничего не найдено. Измените запрос или категорию.', 'Nothing found. Change the query or category.');
+      }
+    };
+    input?.addEventListener('input', () => {
+      catalogFilter.query = input.value;
+      apply();
+    });
+    for (const button of buttons) {
+      button.addEventListener('click', () => {
+        catalogFilter.group = button.dataset.catalogGroup ?? '';
+        apply();
+      });
+    }
+    apply();
+  };
+
   const render = () => {
     for (const el of page.querySelectorAll('vui-dialog[open], vui-drawer[open], vui-menu[open], vui-popover[open]')) {
       if ('close' in el && typeof el.close === 'function') el.close();
@@ -524,12 +564,20 @@ export function mountDocumentationSite(): void {
       page.innerHTML = `<h1 tabindex="-1">${name}</h1><p class="docs-lead">${text(
         'Единый каталог для Web и Desktop. Режим UI и тема меняют токены, но не состав компонентов. Дочерние части остаются в API родителя.',
         'One catalog for Web and Desktop. UI mode and theme change tokens, not the component set. Child parts stay on the parent API.',
-      )}</p><p class="docs-lead">${catalog.length} ${text('хостов в каталоге.', 'hosts in the catalog.')}</p><div class="docs-cards">${catalog
+      )}</p><p class="docs-lead">${catalog.length} ${text('хостов в каталоге.', 'hosts in the catalog.')}</p><div class="docs-catalog-tools"><vui-input id="catalog-filter" type="search" label="${text('Фильтр каталога', 'Filter the catalog')}" placeholder="${text('Название, тег или описание…', 'Name, tag, or description…')}" autocomplete="off" value="${escapeHTML(catalogFilter.query)}"><vui-icon slot="prefix" name="search"></vui-icon></vui-input><div class="docs-catalog-groups" role="group" aria-label="${text('Категории', 'Categories')}">${(['', ...catalogGroups] as const)
+        .map((group) => {
+          const count = group ? catalog.filter((c) => catalogGroup(c.element) === group).length : catalog.length;
+          if (!count) return '';
+          const label = group ? catalogGroupLabels[group][docsLocale === 'ru' ? 0 : 1] : text('Все', 'All');
+          return `<vui-button type="button" size="small" variant="ghost" data-catalog-group="${group}">${label} <span class="docs-catalog-count">${count}</span></vui-button>`;
+        })
+        .join('')}</div></div><p class="docs-catalog-status" role="status" aria-live="polite"></p><div class="docs-cards docs-catalog-cards">${catalog
         .map(
           (c) =>
-            `<a class="docs-card" href="#/components/${c.element.slice(4)}"><strong>${title(c.element)}</strong><code>${c.element}</code><p>${description(c.element, docsLocale)}</p></a>`,
+            `<a class="docs-card" href="#/components/${c.element.slice(4)}" data-group="${catalogGroup(c.element) ?? ''}" data-search="${escapeHTML(`${c.element} ${title(c.element)} ${description(c.element, 'ru')} ${description(c.element, 'en')}`.toLowerCase())}"><strong>${title(c.element)}</strong><code>${c.element}</code><p>${description(c.element, docsLocale)}</p></a>`,
         )
         .join('')}</div>`;
+      wireCatalogFilter();
     } else if (section === 'layouts') {
       const example = layouts().find(([id]) => id === path[1]);
       if (example) {
@@ -582,8 +630,17 @@ export function mountDocumentationSite(): void {
         `<div class="docs-icon-grid">${iconNames.map((icon) => `<div class="docs-icon-card"><vui-icon name="${icon}" label="${icon}"></vui-icon><code>${icon}</code></div>`).join('')}</div>`,
       )}`;
     } else if (section === 'tokens') {
-      page.innerHTML = tokensPageHTML();
-      wireTokensPage(page);
+      // Separate chunk; once loaded, repaints (theme / UI mode switches) stay synchronous.
+      if (tokensPage) {
+        page.innerHTML = tokensPage.tokensPageHTML();
+        tokensPage.wireTokensPage(page);
+      } else {
+        page.innerHTML = `<h1 tabindex="-1">${name}</h1><p class="docs-lead" role="status">${text('Загрузка…', 'Loading…')}</p>`;
+        void import('./tokens-page').then((module) => {
+          tokensPage = module;
+          if ((location.hash.slice(2).split('/')[0] ?? '') === 'tokens') render();
+        });
+      }
     } else if (section === 'themes') {
       page.innerHTML = `<h1 tabindex="-1">${name}</h1><p class="docs-lead">${text(
         'Тема документации меняется на верхней панели. Черновик редактора применяется только к просмотру, пока вы явно не примените его к документации.',

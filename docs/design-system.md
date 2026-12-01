@@ -44,7 +44,7 @@ Semantic aliases (declared per mode scope so nested modes resolve correctly):
 | `--vui-gap-section` | `space-2xl` | page sections |
 | `--vui-container-gutter` | `clamp(lg, 4vw, 2xl)` | page side padding |
 | `--vui-field-gap` | 6 / 4 | label ↔ control ↔ hint |
-| `--vui-panel-padding` | `space-lg` | panels, cards, empty states |
+| `--vui-panel-padding` | `space-xl` (web), `space-lg` (desktop) | panels, cards, empty states |
 | `--vui-dialog-padding` | 24 / 24 | dialog and drawer sections |
 | `--vui-popover-padding` | 12 / 12 | popover surface |
 | `--vui-menu-padding` | 4 / 4 | menu surface inset |
@@ -58,7 +58,7 @@ Semantic aliases (declared per mode scope so nested modes resolve correctly):
 | `--vui-row-height` | 40 | 32 |
 | `--vui-nav-item-height` | 36 | 36 |
 | `--vui-header-height` / `toolbar` / `statusbar` | 56 / 44 / 32 | 48 / 40 / 24 |
-| `--vui-radius-selector` / `field` / `box` | 4 / 6 / 8 | 2 / 4 / 8 |
+| `--vui-radius-selector` / `field` / `box` | 5 / 8 / 12 | 2 / 4 / 8 |
 | `--vui-focus-ring` / offset | 2px / 2px | 2px / 1px |
 
 Border width comes from the theme (`--vui-border-width`, 1px; high contrast 2px).
